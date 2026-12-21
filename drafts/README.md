@@ -24,7 +24,8 @@
 - Public operator description: **individual developer/operator**.
 - Public contact channel already used in the app: `support@mexbui.online`.
 - Do not invent a legal name, residential address or company registration number.
-- The operator has not provided a public postal address or a separate copyright-agent address.
+- The operator has not provided a public legal name or residence/place-of-business/service address. Nigeria Data Protection Act 2023 section 27 requires a controller's identity, residence or place of business, and communication means to be disclosed where the Act applies. Do not claim the privacy notice is fully complete until the individual operator supplies a public name and a service address they are willing to publish. A service address need not be a company address; do not publish a private home address without the operator's explicit decision.
+- The operator has not provided a separate copyright-agent address. Do not claim a U.S. DMCA agent designation.
 - Do not claim that AICrea has registered a U.S. DMCA designated agent or qualifies for DMCA safe-harbour protection. The public Copyright Policy provides a general rights-report contact only.
 
 ## Publication and legal-review notes
