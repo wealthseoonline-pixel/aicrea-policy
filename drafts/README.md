@@ -1,36 +1,34 @@
-# AICrea Legal Pack — Working Draft
+# AICrea Legal Pack — Internal Review Notes
 
-**Status: NOT APPROVED FOR PUBLICATION OR RELIANCE.** Prepared 21 December 2026 as a structured drafting pack for review by qualified counsel. It is not a legal opinion and does not establish compliance in 174 countries.
+**Public policy pages updated:** 21 December 2026  
+**Operator model:** Individual developer/operator. AICrea is not represented as an incorporated company. Do not add a company name, registration number or corporate address.
 
-## Known product assumptions to verify
-- Product: AICrea — AI Clipping Studio, Android application, application ID `com.aiutility.app`.
-- Users authenticate with Google.
-- Users upload video files from their devices for AI analysis, transcription and clipping.
-- AICrea currently does not publish directly to social-media platforms.
-- Generated MP4 outputs may be stored in Cloudflare R2; Supabase is used for backend/account data.
-- Exact temporary-source-video lifecycle, AI subprocessors, storage regions, retention periods, company/operator legal name and business address must be verified before publication.
+## Verified product and technical facts
 
-## Required operator details
-Replace every bracketed placeholder before publication:
-- [LEGAL OPERATOR NAME]
-- [COMPANY TYPE AND REGISTRATION NUMBER, IF ANY]
-- [COUNTRY OF INCORPORATION / PRINCIPAL PLACE OF BUSINESS]
-- [BUSINESS ADDRESS]
-- [PUBLIC SUPPORT EMAIL]
-- [COPYRIGHT / DMCA AGENT NAME OR ROLE]
-- [AGENT PHYSICAL POSTAL ADDRESS]
-- [AGENT TELEPHONE]
-- [PRIVACY CONTACT]
-- [EFFECTIVE DATE]
-- [DATA PROTECTION OFFICER / REPRESENTATIVE, IF REQUIRED]
-- [AI PROVIDERS AND SUBPROCESSORS, VERIFIED AGAINST PRODUCTION]
+- Product: AICrea — AI Clipping Studio; Android application ID `com.aiutility.app`.
+- Users authenticate with Google through Supabase Auth.
+- Original source videos used for AI analysis/transcription remain on the Android device; the Cloud Projects upload API rejects `source_video`.
+- Extracted audio, transcripts, timestamps, prompts and structured visual observations may be sent to AICrea's backend and selected AI providers.
+- Groq is configured for Whisper transcription and may provide text-model/fallback processing. DeepSeek is the primary AI text and clip-selection provider when configured.
+- Generated MP4 clips and exports may be stored in private Cloudflare R2 project storage until the user deletes the project or account.
+- Temporary queued-transcription audio is stored in a private R2 prefix with a 10-day expiry. The active scheduled cleanup function now checks expired R2 temporary objects every minute.
+- Temporary preview clips are stored in Supabase Storage for approximately 10 minutes and checked by the same scheduled cleanup process every minute.
+- Completed/failed AI queue records are scheduled for deletion after 30 days.
+- Supabase is used for authentication, database, Edge Functions, queues and temporary preview storage.
+- Other providers include Google/Google Play/YouTube, Meta/Instagram, TikTok, Firebase Cloud Messaging, Cloudflare R2, and Resend and/or Brevo for configured email delivery.
+- Account deletion removes the AICrea account, cloud project files and associated records; local phone files and Google Play records are not deleted. The deletion function attempts to revoke certain Google and Meta tokens; users may also revoke third-party access in provider settings.
+- AICrea supports connected/publishing actions where enabled and authorised by the user; do not state that the app never publishes directly.
 
-## Publication warning
-Do not replace the existing live policies with these drafts until:
-1. AICrea's actual production data flows and vendor contracts have been audited.
-2. A Nigerian technology/copyright and data-protection lawyer has reviewed the documents.
-3. Counsel has assessed the countries actually targeted and applicable local laws.
-4. A designated agent has accepted the role and the required statutory registrations have been completed (including US Copyright Office registration if AICrea elects and qualifies to rely on the DMCA §512 safe harbors).
-5. The website, in-app policy links, notice intake, takedown workflow and recordkeeping system are operational.
+## Operator and contact
 
-No policy can guarantee that AICrea or its operator will never be sued, investigated, fined or held liable. Contract terms cannot waive mandatory consumer, privacy or intellectual-property rights.
+- Public operator description: **individual developer/operator**.
+- Public contact channel already used in the app: `support@mexbui.online`.
+- Do not invent a legal name, residential address or company registration number.
+- The operator has not provided a public postal address or a separate copyright-agent address.
+- Do not claim that AICrea has registered a U.S. DMCA designated agent or qualifies for DMCA safe-harbour protection. The public Copyright Policy provides a general rights-report contact only.
+
+## Publication and legal-review notes
+
+The public pages are drafted to reflect the current app and backend configuration. They are not a legal opinion and cannot guarantee compliance in every country. A qualified lawyer should review applicable Nigerian data-protection, copyright, consumer and international-transfer requirements before the operator relies on the documents as final legal advice.
+
+Do not add factual claims about AI-provider model training, exact processing regions, log retention or backup deletion unless provider terms and production configuration verify them.
